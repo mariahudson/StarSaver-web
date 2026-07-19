@@ -1440,9 +1440,28 @@ async function initCloud() {
     saveState();   // localStorage queda como caché de lo sincronizado
     renderAll();
     for (const dk of new Set(toPush)) syncDayToCloud(dk);
-  } catch (err) {
-    console.error('[Cloud] init failed:', err);
-    showToast('⚠️ No se pudo conectar con la nube; usando datos locales');
+} catch (err) {
+  console.error('========== CLOUD INIT FAILED ==========');
+  console.error('Error completo:', err);
+
+  if (err instanceof Error) {
+    console.error('Mensaje:', err.message);
+    console.error('Stack:', err.stack);
   }
+
+  try {
+    console.error('JSON:', JSON.stringify(err, null, 2));
+  } catch (_) {}
+
+  console.error('Supabase URL:', SUPABASE_URL);
+  console.error(
+    'Anon key:',
+    SUPABASE_ANON_KEY
+      ? `${SUPABASE_ANON_KEY.substring(0, 20)}...`
+      : 'NO DEFINIDA'
+  );
+
+  showToast('⚠️ No se pudo conectar con la nube; usando datos locales');
+}
 }
 initCloud();
