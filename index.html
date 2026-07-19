@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>StarSaver ⭐</title>
+  <meta name="description" content="Ahorra juntos — una estrella a la vez." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── PANTALLA INICIO ──────────────────────── -->
+    <section id="screen-home" class="screen active" aria-label="Inicio">
+      <div class="screen-scroll">
+
+        <div class="home-hero">
+          <h1 class="app-title">StarSaver <span class="title-star">⭐</span></h1>
+          <p class="app-tagline">Ahorrando juntos, una estrella a la vez</p>
+        </div>
+
+        <!-- Botón de registro diario -->
+        <div class="register-btn-wrap">
+          <button class="register-btn" id="registerBtn">
+            <span class="register-btn-icon">⭐</span>
+            <span class="register-btn-label">Registrar estrellas</span>
+          </button>
+        </div>
+
+        <!-- Tarjetas de perfil -->
+        <div class="profile-cards">
+          <!-- María -->
+          <div class="profile-card pc-individual" id="pc-maria">
+            <div class="pc-header">
+              <span class="pc-emoji">👩</span>
+              <span class="pc-name">María</span>
+              <span class="pc-today-dot" id="pc-dot-maria" hidden>✓</span>
+            </div>
+            <div class="pc-stat-row">
+              <span class="pc-stat-item">⭐ <strong id="pc-stars-maria">0</strong></span>
+              <span class="pc-stat-sep">·</span>
+              <span class="pc-stat-item">🔥 <strong id="pc-streak-maria">0</strong> días</span>
+            </div>
+            <div class="pc-balance-row">
+              <span class="pc-balance-label">🎁 Disponible</span>
+              <span class="pc-balance-val" id="pc-balance-maria">0€</span>
+            </div>
+          </div>
+          <!-- Nacho -->
+          <div class="profile-card pc-individual" id="pc-nacho">
+            <div class="pc-header">
+              <span class="pc-emoji">👨</span>
+              <span class="pc-name">Nacho</span>
+              <span class="pc-today-dot" id="pc-dot-nacho" hidden>✓</span>
+            </div>
+            <div class="pc-stat-row">
+              <span class="pc-stat-item">⭐ <strong id="pc-stars-nacho">0</strong></span>
+              <span class="pc-stat-sep">·</span>
+              <span class="pc-stat-item">🔥 <strong id="pc-streak-nacho">0</strong> días</span>
+            </div>
+            <div class="pc-balance-row">
+              <span class="pc-balance-label">🎁 Disponible</span>
+              <span class="pc-balance-val" id="pc-balance-nacho">0€</span>
+            </div>
+          </div>
+          <!-- Nosotros -->
+          <div class="profile-card pc-nosotros" id="pc-nosotros">
+            <div class="pc-nosotros-left">
+              <div class="pc-header">
+                <span class="pc-emoji">❤️</span>
+                <span class="pc-name">Nosotros</span>
+                <span class="pc-today-dot" id="pc-dot-nosotros" hidden>✓</span>
+              </div>
+              <div class="pc-stat-row">
+                <span class="pc-stat-item">❤️ <strong id="pc-stars-nosotros">0</strong> estrellas</span>
+                <span class="pc-stat-sep">·</span>
+                <span class="pc-stat-item">🔥 <strong id="pc-streak-nosotros">0</strong></span>
+              </div>
+              <!-- Barra de progreso hacia próxima estrella compartida -->
+              <div class="nosotros-progress-wrap" id="nosotrosProgressWrap">
+                <div class="nosotros-progress-top">
+                  <span class="nosotros-progress-label">Próxima ❤️</span>
+                  <span class="nosotros-progress-pct" id="nosotrosProgressPct">0%</span>
+                </div>
+                <div class="nosotros-progress-track">
+                  <div class="nosotros-progress-fill" id="nosotrosProgressFill" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="pc-nosotros-right">
+              <button class="pc-balance-row pc-balance-row-right pc-balance-tap" id="nosotrosBalanceTap"
+                      aria-label="Canjear recompensa compartida">
+                <span class="pc-balance-label">🎁 Disponible</span>
+                <span class="pc-balance-val pc-balance-val-lg" id="pc-balance-nosotros">0€</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calendario -->
+        <div class="card card-calendar">
+          <div class="cal-header">
+            <button class="cal-nav-btn" id="prevMonth" aria-label="Mes anterior">‹</button>
+            <span class="cal-month" id="calMonthLabel"></span>
+            <button class="cal-nav-btn" id="nextMonth" aria-label="Mes siguiente">›</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span>
+            <span>VIE</span><span>SÁB</span><span>DOM</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span class="legend-item"><span>👩</span> María</span>
+            <span class="legend-item"><span>👨</span> Nacho</span>
+            <span class="legend-item"><span>❤️</span> Ambos</span>
+            <span class="legend-item"><span>⭐</span> Nosotros</span>
+            <span class="legend-item"><span>💸</span> Con gasto</span>
+            <span class="legend-item"><span class="legend-empty">□</span> Sin registro</span>
+          </div>
+        </div>
+
+        <!-- Resumen mensual -->
+        <div class="card card-monthly-summary">
+          <div class="monthly-title" id="monthlyTitle">Resumen de julio</div>
+          <div class="monthly-rows">
+            <div class="monthly-row">
+              <span class="monthly-emoji">👩</span>
+              <span class="monthly-label">María</span>
+              <span class="monthly-val" id="monthlyStarsMaria">0</span>
+              <span class="monthly-unit">⭐</span>
+            </div>
+            <div class="monthly-row">
+              <span class="monthly-emoji">👨</span>
+              <span class="monthly-label">Nacho</span>
+              <span class="monthly-val" id="monthlyStarsNacho">0</span>
+              <span class="monthly-unit">⭐</span>
+            </div>
+            <div class="monthly-row">
+              <span class="monthly-emoji">❤️</span>
+              <span class="monthly-label">Nosotros</span>
+              <span class="monthly-val monthly-val-redeem" id="monthlyStarsNosotros">0</span>
+              <span class="monthly-unit">❤️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-bottom-spacer"></div>
+      </div>
+    </section>
+
+    <!-- ── PANTALLA ESTADÍSTICAS ────────────────── -->
+    <section id="screen-stats" class="screen" aria-label="Estadísticas">
+      <div class="screen-scroll">
+        <div class="page-header">
+          <h2 class="page-title">Estadísticas</h2>
+          <p class="page-sub">Tu camino hacia el ahorro</p>
+        </div>
+
+        <!-- Selector de perfil -->
+        <div class="profile-tabs">
+          <button class="ptab active" data-profile="maria">👩 María</button>
+          <button class="ptab" data-profile="nacho">👨 Nacho</button>
+          <button class="ptab" data-profile="nosotros">❤️ Nosotros</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-emoji">🏆</span>
+            <span class="stat-label">Mejor racha</span>
+            <span class="stat-value" id="stat-longest-streak">0</span>
+            <span class="stat-unit">días</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">🔥</span>
+            <span class="stat-label">Racha actual</span>
+            <span class="stat-value" id="stat-current-streak">0</span>
+            <span class="stat-unit">días</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">⭐</span>
+            <span class="stat-label">Total estrellas</span>
+            <span class="stat-value" id="stat-total-stars">0</span>
+            <span class="stat-unit">ganadas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">🎁</span>
+            <span class="stat-label">Canjes realizados</span>
+            <span class="stat-value" id="stat-redemption-count">0</span>
+            <span class="stat-unit">canjes</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">💰</span>
+            <span class="stat-label">Saldo disponible</span>
+            <span class="stat-value" id="stat-available">0</span>
+            <span class="stat-unit" id="stat-available-cur">€</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-emoji">📈</span>
+            <span class="stat-label">% Sin gastar</span>
+            <span class="stat-value" id="stat-pct-star">—</span>
+            <span class="stat-unit" id="stat-pct-unit"></span>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="card progress-card">
+          <div class="progress-header">
+            <span class="progress-label" id="progressLabel">⭐ Días sin gasto</span>
+            <span class="progress-pct" id="progressPct">—</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <div class="progress-footer">
+            <span id="progressStarCount">0 días con estrella</span>
+            <span id="progressTotalCount">0 días registrados</span>
+          </div>
+        </div>
+
+        <!-- Desglose de dinero -->
+        <div class="card stats-money-card">
+          <div class="stats-money-row">
+            <span>⭐ Dinero generado</span>
+            <span class="stats-money-val green" id="stat-total-money">0<span id="stat-currency">€</span></span>
+          </div>
+          <div class="stats-money-divider"></div>
+          <div class="stats-money-row">
+            <span>💸 Dinero canjeado</span>
+            <span class="stats-money-val orange" id="stat-total-redeemed">0<span id="stat-currency-redeemed">€</span></span>
+          </div>
+          <div class="stats-money-divider"></div>
+          <div class="stats-money-row stats-money-row-total">
+            <span>🎁 Saldo de recompensas</span>
+            <span class="stats-money-val" id="stat-total-available">0<span id="stat-currency-avail">€</span></span>
+          </div>
+        </div>
+
+        <!-- Historial de canjes -->
+        <div class="card redemption-history-card">
+          <div class="history-title">Historial de canjes</div>
+          <div id="redemptionHistoryList">
+            <div class="history-empty">Aún no habéis canjeado ninguna recompensa.<br>¡Seguid ganando estrellas! ⭐</div>
+          </div>
+        </div>
+
+        <div class="screen-bottom-spacer"></div>
+      </div>
+    </section>
+
+    <!-- ── PANTALLA CONFIGURACIÓN ───────────────── -->
+    <section id="screen-settings" class="screen" aria-label="Configuración">
+      <div class="screen-scroll">
+        <div class="page-header">
+          <h2 class="page-title">Configuración</h2>
+          <p class="page-sub">Personaliza tu experiencia</p>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-label">Meta de ahorro</div>
+          <div class="card settings-card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-title">Valor por ⭐ estrella</span>
+                <span class="setting-desc">Cuánto genera cada día sin gasto</span>
+              </div>
+              <div class="setting-control">
+                <button class="stepper-btn" id="starValueDown" aria-label="Disminuir">−</button>
+                <span class="stepper-val" id="starValueDisplay">2</span>
+                <button class="stepper-btn" id="starValueUp" aria-label="Aumentar">+</button>
+              </div>
+            </div>
+            <div class="setting-divider"></div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-title">Moneda</span>
+                <span class="setting-desc">Símbolo mostrado en el balance</span>
+              </div>
+              <select id="currencySelect" class="setting-select">
+                <option value="€">€ Euro</option>
+                <option value="$">$ Dólar</option>
+                <option value="£">£ Libra</option>
+                <option value="¥">¥ Yen</option>
+                <option value="₹">₹ Rupia</option>
+                <option value="kr">kr Corona</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-label">Datos</div>
+          <div class="card settings-card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-title">Borrar todos los datos</span>
+                <span class="setting-desc">Eliminar estrellas, rachas y canjes de todos los perfiles</span>
+              </div>
+              <button class="reset-btn" id="resetBtn">Borrar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card settings-card settings-about">
+            <span class="about-emoji">⭐</span>
+            <span class="about-name">StarSaver</span>
+            <span class="about-tagline">Hecho con amor para parejas · v0.5</span>
+          </div>
+        </div>
+
+        <div class="screen-bottom-spacer"></div>
+      </div>
+    </section>
+
+    <!-- ── NAVEGACIÓN INFERIOR ──────────────────── -->
+    <nav class="bottom-nav" role="navigation" aria-label="Navegación principal">
+      <button class="nav-btn active" data-screen="home" aria-label="Inicio">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Inicio</span>
+      </button>
+      <button class="nav-btn" data-screen="stats" aria-label="Estadísticas">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Stats</span>
+      </button>
+      <button class="nav-btn" data-screen="settings" aria-label="Configuración">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Ajustes</span>
+      </button>
+    </nav>
+
+    <!-- ── REGISTRO DIARIO (nuevo flujo principal) ─ -->
+    <div class="overlay" id="checkinOverlay" hidden>
+      <div class="redeem-sheet checkin-sheet" role="dialog" aria-label="Registro diario">
+        <div class="action-sheet-handle"></div>
+
+        <!-- Paso 1: ¿Quién? -->
+        <div class="redeem-step" id="checkinStep1">
+          <div class="checkin-main-icon">⭐</div>
+          <h3 class="checkin-title">¿Quién va a registrar hoy?</h3>
+          <p class="checkin-date-label" id="checkinDateLabel"></p>
+          <div class="checkin-profile-list" id="checkinProfileList">
+            <!-- generado dinámicamente -->
+          </div>
+          <button class="redeem-secondary-btn checkin-cancel-btn" id="checkinCancel">Cancelar</button>
+        </div>
+
+        <!-- Paso 2: ¿Gasto? -->
+        <div class="redeem-step" id="checkinStep2" hidden>
+          <div class="checkin-profile-badge" id="checkinProfileBadge"></div>
+          <h3 class="checkin-title">¿Hoy ha habido gasto?</h3>
+          <p class="checkin-sub" id="checkinProfileName"></p>
+          <div class="checkin-big-buttons">
+            <button class="checkin-star-btn" id="checkinNoGasto">
+              <span class="checkin-big-icon">⭐</span>
+              <span class="checkin-big-label">No hemos gastado</span>
+            </button>
+            <button class="checkin-spend-btn" id="checkinSiGasto">
+              <span class="checkin-big-icon">💸</span>
+              <span class="checkin-big-label">Sí, hemos gastado</span>
+            </button>
+          </div>
+          <button class="redeem-secondary-btn checkin-back-btn" id="checkinBack2">← Volver</button>
+        </div>
+
+        <!-- Paso 3: ¿Cuánto? (sólo si hubo gasto) -->
+        <div class="redeem-step" id="checkinStepAmount" hidden>
+          <div class="checkin-main-icon">💸</div>
+          <h3 class="checkin-title">¿Cuánto habéis gastado?</h3>
+          <div class="amount-input-wrap">
+            <span class="amount-currency-sym" id="checkinCurSym">€</span>
+            <input type="number" id="checkinAmountInput" min="0.01" step="0.01"
+                   placeholder="0" inputmode="decimal" />
+          </div>
+          <p class="redeem-error" id="checkinAmountError" hidden></p>
+          <div class="redeem-actions">
+            <button class="redeem-secondary-btn" id="checkinAmountBack">← Volver</button>
+            <button class="redeem-primary-btn"   id="checkinAmountNext">Siguiente →</button>
+          </div>
+        </div>
+
+        <!-- Paso 4: ¿Qué fue? (categoría + nota) -->
+        <div class="redeem-step" id="checkinStepCat" hidden>
+          <div class="checkin-main-icon">🛍</div>
+          <h3 class="checkin-title">¿En qué ha sido el gasto?</h3>
+          <div class="category-grid" id="checkinCategoryGrid">
+            <button class="cat-btn" data-cat="🍕 Comida">🍕<span>Comida</span></button>
+            <button class="cat-btn" data-cat="☕ Café">☕<span>Café</span></button>
+            <button class="cat-btn" data-cat="🎮 Ocio">🎮<span>Ocio</span></button>
+            <button class="cat-btn" data-cat="🛒 Súper">🛒<span>Súper</span></button>
+            <button class="cat-btn" data-cat="🚗 Transporte">🚗<span>Transporte</span></button>
+            <button class="cat-btn" data-cat="🛍 Compras">🛍<span>Compras</span></button>
+            <button class="cat-btn" data-cat="✍️ Otro">✍️<span>Otro</span></button>
+          </div>
+          <input type="text" id="checkinNote" class="note-input"
+                 placeholder="Ej.: Sushi con amigos… (opcional)" maxlength="80" />
+          <div class="redeem-actions">
+            <button class="redeem-secondary-btn" id="checkinCatBack">← Volver</button>
+            <button class="redeem-primary-btn confirm-btn" id="checkinCatSave">Guardar 💸</button>
+          </div>
+        </div>
+
+        <!-- Resultado -->
+        <div class="redeem-step" id="checkinStepResult" hidden>
+          <div class="checkin-result-burst" id="checkinBurst"></div>
+          <h3 class="checkin-result-title" id="checkinResultTitle"></h3>
+          <p class="checkin-result-body" id="checkinResultBody"></p>
+          <!-- Bonus Nosotros (se muestra si aplica) -->
+          <div class="checkin-nosotros-bonus" id="checkinNosotrosBonus" hidden>
+            <div class="nosotros-bonus-inner" id="checkinNosotrosBonusInner"></div>
+          </div>
+          <button class="redeem-done-btn checkin-continue-btn" id="checkinContinue">Continuar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DETALLE DEL DÍA (calendario) ─────────── -->
+    <div class="overlay" id="dayDetailOverlay" hidden>
+      <div class="action-sheet" role="dialog" aria-labelledby="dayDetailDateLabel">
+        <div class="action-sheet-handle"></div>
+        <div class="action-date-label" id="dayDetailDateLabel"></div>
+        <div class="dd-list" id="dayDetailList"></div>
+        <button class="action-btn action-cancel" id="dayDetailClose">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- ── FLUJO DE CANJE ───────────────────────── -->
+    <div class="overlay" id="redeemOverlay" hidden>
+      <div class="redeem-sheet" role="dialog" aria-label="Canjear recompensa">
+        <div class="action-sheet-handle"></div>
+
+        <!-- Paso 1: Cantidad -->
+        <div class="redeem-step" id="redeemStep1">
+          <div class="redeem-icon" id="redeemProfileIcon">🎁</div>
+          <h3 class="redeem-title">Canjear recompensa</h3>
+          <p class="redeem-balance-hint">Saldo disponible:
+            <strong id="redeemBalanceHint">0€</strong>
+          </p>
+          <p class="redeem-recovering" id="redeemRecovering" hidden>
+            💪 Recuperando saldo — las próximas estrellas irán reduciendo este número.
+          </p>
+          <p class="redeem-question">¿Cuánto queréis canjear?</p>
+          <div class="amount-input-wrap">
+            <span class="amount-currency-sym" id="redeemCurSym">€</span>
+            <input type="number" id="redeemAmountInput" min="0.01" step="0.01"
+                   placeholder="0" inputmode="decimal" />
+          </div>
+          <p class="redeem-error" id="redeemError" hidden></p>
+          <div class="redeem-actions">
+            <button class="redeem-secondary-btn" id="redeemCancel1">Cancelar</button>
+            <button class="redeem-primary-btn"   id="redeemNext1">Siguiente →</button>
+          </div>
+        </div>
+
+        <!-- Paso 2: Categoría -->
+        <div class="redeem-step" id="redeemStep2" hidden>
+          <div class="redeem-icon">🛍</div>
+          <h3 class="redeem-title">¿En qué lo vais a usar?</h3>
+          <p class="redeem-question">Elige una categoría <span class="optional">(opcional)</span></p>
+          <div class="category-grid" id="categoryGrid">
+            <button class="cat-btn" data-cat="🍕 Comida">🍕<span>Comida</span></button>
+            <button class="cat-btn" data-cat="☕ Café">☕<span>Café</span></button>
+            <button class="cat-btn" data-cat="🎬 Ocio">🎬<span>Ocio</span></button>
+            <button class="cat-btn" data-cat="🚗 Transporte">🚗<span>Transporte</span></button>
+            <button class="cat-btn" data-cat="🛍 Compras">🛍<span>Compras</span></button>
+            <button class="cat-btn" data-cat="❤️ Cita">❤️<span>Cita</span></button>
+            <button class="cat-btn" data-cat="🎁 Otro">🎁<span>Otro</span></button>
+          </div>
+          <div class="redeem-actions">
+            <button class="redeem-secondary-btn" id="redeemBack2">← Volver</button>
+            <button class="redeem-primary-btn"   id="redeemSkip2">Omitir →</button>
+          </div>
+        </div>
+
+        <!-- Paso 3: Nota -->
+        <div class="redeem-step" id="redeemStep3" hidden>
+          <div class="redeem-icon">📝</div>
+          <h3 class="redeem-title">Añade una nota</h3>
+          <p class="redeem-question">¿Para qué es? <span class="optional">(opcional)</span></p>
+          <input type="text" id="redeemNote" class="note-input"
+                 placeholder="Cena con amigos..." maxlength="80" />
+          <div class="redeem-actions">
+            <button class="redeem-secondary-btn" id="redeemBack3">← Volver</button>
+            <button class="redeem-primary-btn confirm-btn" id="redeemConfirm">Confirmar 🎉</button>
+          </div>
+        </div>
+
+        <!-- Éxito -->
+        <div class="redeem-step" id="redeemSuccess" hidden>
+          <div class="celebrate-burst">✨</div>
+          <p class="celebrate-msg" id="celebrateMsg"></p>
+          <div class="celebrate-amount" id="celebrateAmount"></div>
+          <button class="redeem-done-btn" id="redeemDone">¡Perfecto! 🌟</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EDITAR CANJE ─────────────────────────── -->
+    <div class="overlay" id="editRedeemOverlay" hidden>
+      <div class="redeem-sheet" role="dialog" aria-label="Editar canje">
+        <div class="action-sheet-handle"></div>
+        <div class="redeem-icon" id="editRedeemIcon">✏️</div>
+        <h3 class="redeem-title">Editar canje</h3>
+        <p class="redeem-question">Cantidad</p>
+        <div class="amount-input-wrap">
+          <span class="amount-currency-sym" id="editRedeemCurSym">€</span>
+          <input type="number" id="editRedeemAmount" min="0.01" step="0.01"
+                 placeholder="0" inputmode="decimal" />
+        </div>
+        <p class="redeem-error" id="editRedeemError" hidden></p>
+        <p class="redeem-question">Categoría <span class="optional">(opcional)</span></p>
+        <div class="category-grid" id="editCategoryGrid">
+          <button class="cat-btn" data-cat="🍕 Comida">🍕<span>Comida</span></button>
+          <button class="cat-btn" data-cat="☕ Café">☕<span>Café</span></button>
+          <button class="cat-btn" data-cat="🎬 Ocio">🎬<span>Ocio</span></button>
+          <button class="cat-btn" data-cat="🚗 Transporte">🚗<span>Transporte</span></button>
+          <button class="cat-btn" data-cat="🛍 Compras">🛍<span>Compras</span></button>
+          <button class="cat-btn" data-cat="❤️ Cita">❤️<span>Cita</span></button>
+          <button class="cat-btn" data-cat="🎁 Otro">🎁<span>Otro</span></button>
+        </div>
+        <p class="redeem-question">Nota <span class="optional">(opcional)</span></p>
+        <input type="text" id="editRedeemNote" class="note-input"
+               placeholder="Cena con amigos..." maxlength="80" />
+        <div class="edit-redeem-actions">
+          <button class="redeem-primary-btn confirm-btn" id="editRedeemSave">Guardar cambios</button>
+          <button class="edit-redeem-delete-btn" id="editRedeemDelete">🗑 Eliminar canje</button>
+          <button class="redeem-secondary-btn" id="editRedeemCancel">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONFIRMACIÓN DE BORRADO ──────────────── -->
+    <div class="overlay" id="resetOverlay" hidden>
+      <div class="dialog" role="alertdialog" aria-labelledby="resetDialogTitle">
+        <div class="dialog-emoji">⚠️</div>
+        <h3 class="dialog-title" id="resetDialogTitle">¿Borrar todo?</h3>
+        <p class="dialog-body">Se eliminarán permanentemente las estrellas, rachas y canjes de los tres perfiles. Esta acción no se puede deshacer.</p>
+        <div class="dialog-actions">
+          <button class="dialog-btn dialog-cancel"  id="resetCancel">Conservar datos</button>
+          <button class="dialog-btn dialog-confirm" id="resetConfirm">Sí, borrar todo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOAST ────────────────────────────────── -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </div><!-- #app -->
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
